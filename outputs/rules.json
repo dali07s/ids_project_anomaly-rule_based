@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R7_HIGH_IAT_GAP",
+    "description": "Very large maximum inter-arrival gap relative to benign baseline.",
+    "severity": "medium",
+    "condition": "Flow_IAT_Max >= 58200000.00",
+    "val_metrics": {
+      "TN": 18481,
+      "FP": 1031,
+      "FN": 30122,
+      "TP": 11773,
+      "precision": 0.9194782880349891,
+      "recall": 0.2810120539443848,
+      "f1": 0.43046490795078524,
+      "fpr": 0.05283927839278393
+    }
+  },
+  {
+    "id": "R2_LOW_PAYLOAD_HIGH_HEADER",
+    "description": "Large header bytes relative to payload, with modest byte rate.",
+    "severity": "medium",
+    "condition": "(Fwd_Header_Length+Bwd_Header_Length) >= 168.00 AND Fwd_Packet_Length_Max <= 336.00 AND Flow_Bytes_per_s <= 62423.64",
+    "val_metrics": {
+      "TN": 18045,
+      "FP": 1467,
+      "FN": 30638,
+      "TP": 11257,
+      "precision": 0.884706067274442,
+      "recall": 0.26869554839479654,
+      "f1": 0.4122008824767938,
+      "fpr": 0.07518450184501844
+    }
+  },
+  {
+    "id": "R3_MANY_FLAGS_HIGH_IAT",
+    "description": "Elevated TCP control-flag count with large inter-arrival gap.",
+    "severity": "medium",
+    "condition": "(FIN+SYN+RST+ACK) >= 1.00 AND Flow_IAT_Max >= 85100000.00",
+    "val_metrics": {
+      "TN": 19394,
+      "FP": 118,
+      "FN": 34482,
+      "TP": 7413,
+      "precision": 0.9843314300889656,
+      "recall": 0.17694235588972432,
+      "f1": 0.29996358192044675,
+      "fpr": 0.006047560475604756
+    }
+  }
+]

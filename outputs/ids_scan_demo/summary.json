@@ -1,0 +1,46 @@
+{
+  "mode": "hybrid",
+  "input_rows": 12,
+  "anomaly_threshold": 0.504172533624849,
+  "anomaly_flagged": 2,
+  "rule_flagged": 2,
+  "flagged": 2,
+  "flagged_rate": 0.16666666666666666,
+  "anomaly_only": 0,
+  "rule_only": 0,
+  "both_layers": 2,
+  "alerts": 6,
+  "alerts_by_trigger": {
+    "ANOMALY_ISOLATION_FOREST": 2,
+    "R2_LOW_PAYLOAD_HIGH_HEADER": 2,
+    "R3_MANY_FLAGS_HIGH_IAT": 1,
+    "R7_HIGH_IAT_GAP": 1
+  },
+  "severity_counts": {
+    "high": 2,
+    "none": 10
+  },
+  "top_suspicious_flows": [
+    {
+      "flow_id": "10.0.0.7",
+      "source": "10.0.0.7",
+      "anomaly_score": 0.6230926698167669,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "10.0.0.9",
+      "source": "10.0.0.9",
+      "anomaly_score": 0.5132780155591652,
+      "triggered_rules": "R2_LOW_PAYLOAD_HIGH_HEADER",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    }
+  ],
+  "input": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\merzoug_abdellah_ids_project\\outputs\\ids_scan_demo_input.csv",
+  "outputs": {
+    "alerts": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\merzoug_abdellah_ids_project\\outputs\\ids_scan_demo\\alerts.csv",
+    "flow_decisions": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\merzoug_abdellah_ids_project\\outputs\\ids_scan_demo\\flow_decisions.csv"
+  }
+}

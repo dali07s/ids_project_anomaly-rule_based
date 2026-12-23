@@ -1,0 +1,106 @@
+{
+  "seed": 42,
+  "dataset_rows": 307033,
+  "feature_count": 77,
+  "validation_threshold": 0.504172533624849,
+  "anomaly_based": {
+    "validation": {
+      "TN": 17562,
+      "FP": 1950,
+      "FN": 24747,
+      "TP": 17148,
+      "precision": 0.89789506754634,
+      "recall": 0.40930898675259575,
+      "f1": 0.5622940337415769,
+      "fpr": 0.09993849938499386
+    },
+    "test": {
+      "TN": 17659,
+      "FP": 1853,
+      "FN": 24771,
+      "TP": 17124,
+      "precision": 0.9023554829530485,
+      "recall": 0.4087361260293591,
+      "f1": 0.56262320935734,
+      "fpr": 0.09496719967199672
+    }
+  },
+  "rule_based": {
+    "validation": {
+      "TN": 17216,
+      "FP": 2296,
+      "FN": 24755,
+      "TP": 17140,
+      "precision": 0.8818686972628113,
+      "recall": 0.40911803317818357,
+      "f1": 0.5589343072834293,
+      "fpr": 0.11767117671176712
+    },
+    "test": {
+      "TN": 17295,
+      "FP": 2217,
+      "FN": 24754,
+      "TP": 17141,
+      "precision": 0.8854737059613597,
+      "recall": 0.4091419023749851,
+      "f1": 0.5596787096142231,
+      "fpr": 0.11362238622386224
+    }
+  },
+  "rules": [
+    {
+      "id": "R7_HIGH_IAT_GAP",
+      "description": "Very large maximum inter-arrival gap relative to benign baseline.",
+      "severity": "medium",
+      "condition": "Flow_IAT_Max >= 58200000.00",
+      "val_metrics": {
+        "TN": 18481,
+        "FP": 1031,
+        "FN": 30122,
+        "TP": 11773,
+        "precision": 0.9194782880349891,
+        "recall": 0.2810120539443848,
+        "f1": 0.43046490795078524,
+        "fpr": 0.05283927839278393
+      }
+    },
+    {
+      "id": "R2_LOW_PAYLOAD_HIGH_HEADER",
+      "description": "Large header bytes relative to payload, with modest byte rate.",
+      "severity": "medium",
+      "condition": "(Fwd_Header_Length+Bwd_Header_Length) >= 168.00 AND Fwd_Packet_Length_Max <= 336.00 AND Flow_Bytes_per_s <= 62423.64",
+      "val_metrics": {
+        "TN": 18045,
+        "FP": 1467,
+        "FN": 30638,
+        "TP": 11257,
+        "precision": 0.884706067274442,
+        "recall": 0.26869554839479654,
+        "f1": 0.4122008824767938,
+        "fpr": 0.07518450184501844
+      }
+    },
+    {
+      "id": "R3_MANY_FLAGS_HIGH_IAT",
+      "description": "Elevated TCP control-flag count with large inter-arrival gap.",
+      "severity": "medium",
+      "condition": "(FIN+SYN+RST+ACK) >= 1.00 AND Flow_IAT_Max >= 85100000.00",
+      "val_metrics": {
+        "TN": 19394,
+        "FP": 118,
+        "FN": 34482,
+        "TP": 7413,
+        "precision": 0.9843314300889656,
+        "recall": 0.17694235588972432,
+        "f1": 0.29996358192044675,
+        "fpr": 0.006047560475604756
+      }
+    }
+  ],
+  "split_sizes": {
+    "train_all": 184219,
+    "train_benign": 58535,
+    "validation": 61407,
+    "test": 61407
+  }
+}

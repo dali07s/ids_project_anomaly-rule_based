@@ -1,0 +1,206 @@
+{
+  "engine": "ids_engine.py (trained artifacts loaded, no retraining)",
+  "input": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\merzoug_abdellah_ids_project\\outputs\\processed_test.csv",
+  "anomaly_threshold": 0.504172533624849,
+  "rows": 61407,
+  "attack_rows": 41895,
+  "benign_rows": 19512,
+  "anomaly_based": {
+    "TN": 17659,
+    "FP": 1853,
+    "FN": 24771,
+    "TP": 17124,
+    "precision": 0.9023554829530485,
+    "recall": 0.4087361260293591,
+    "f1": 0.56262320935734,
+    "fpr": 0.09496719967199672
+  },
+  "rule_based": {
+    "TN": 17295,
+    "FP": 2217,
+    "FN": 24754,
+    "TP": 17141,
+    "precision": 0.8854737059613597,
+    "recall": 0.4091419023749851,
+    "f1": 0.5596787096142231,
+    "fpr": 0.11362238622386224
+  },
+  "hybrid": {
+    "TN": 16430,
+    "FP": 3082,
+    "FN": 21757,
+    "TP": 20138,
+    "precision": 0.8672695951765719,
+    "recall": 0.4806778851891634,
+    "f1": 0.6185364355371266,
+    "fpr": 0.1579540795407954
+  },
+  "hybrid_counts": {
+    "anomaly_only": 3862,
+    "rule_only": 4243,
+    "both_layers": 15115
+  },
+  "rules": [
+    {
+      "rule_id": "R7_HIGH_IAT_GAP",
+      "severity": "medium",
+      "condition": "Flow_IAT_Max >= 58200000.00",
+      "description": "Very large maximum inter-arrival gap relative to benign baseline.",
+      "triggered": 12764,
+      "true_attacks": 11815,
+      "false_positives": 949,
+      "precision": 0.9256502663741774,
+      "recall": 0.28201456021004895
+    },
+    {
+      "rule_id": "R2_LOW_PAYLOAD_HIGH_HEADER",
+      "severity": "medium",
+      "condition": "(Fwd_Header_Length+Bwd_Header_Length) >= 168.00 AND Fwd_Packet_Length_Max <= 336.00 AND Flow_Bytes_per_s <= 62423.64",
+      "description": "Large header bytes relative to payload, with modest byte rate.",
+      "triggered": 12721,
+      "true_attacks": 11265,
+      "false_positives": 1456,
+      "precision": 0.8855435893404606,
+      "recall": 0.2688865019692087
+    },
+    {
+      "rule_id": "R3_MANY_FLAGS_HIGH_IAT",
+      "severity": "medium",
+      "condition": "(FIN+SYN+RST+ACK) >= 1.00 AND Flow_IAT_Max >= 85100000.00",
+      "description": "Elevated TCP control-flag count with large inter-arrival gap.",
+      "triggered": 7581,
+      "true_attacks": 7455,
+      "false_positives": 126,
+      "precision": 0.9833795013850416,
+      "recall": 0.17794486215538846
+    }
+  ],
+  "per_class": [
+    {
+      "label": 0,
+      "class": "BENIGN",
+      "support": 19512,
+      "anomaly_detected": 1853,
+      "rule_detected": 2217,
+      "hybrid_detected": 3082,
+      "anomaly_rate": 0.09496719967199672,
+      "rule_rate": 0.11362238622386224,
+      "hybrid_rate": 0.1579540795407954
+    },
+    {
+      "label": 1,
+      "class": "DDoS",
+      "support": 15997,
+      "anomaly_detected": 7054,
+      "rule_detected": 6598,
+      "hybrid_detected": 9002,
+      "anomaly_rate": 0.44095767956491844,
+      "rule_rate": 0.4124523348127774,
+      "hybrid_rate": 0.5627305119709946
+    },
+    {
+      "label": 2,
+      "class": "DoS",
+      "support": 12361,
+      "anomaly_detected": 10032,
+      "rule_detected": 9745,
+      "hybrid_detected": 10308,
+      "anomaly_rate": 0.8115848232343662,
+      "rule_rate": 0.7883666370034786,
+      "hybrid_rate": 0.8339131138257423
+    },
+    {
+      "label": 3,
+      "class": "PortScan",
+      "support": 11175,
+      "anomaly_detected": 20,
+      "rule_detected": 25,
+      "hybrid_detected": 38,
+      "anomaly_rate": 0.0017897091722595079,
+      "rule_rate": 0.0022371364653243847,
+      "hybrid_rate": 0.0034004474272930647
+    },
+    {
+      "label": 4,
+      "class": "Bot",
+      "support": 391,
+      "anomaly_detected": 10,
+      "rule_detected": 22,
+      "hybrid_detected": 32,
+      "anomaly_rate": 0.02557544757033248,
+      "rule_rate": 0.056265984654731455,
+      "hybrid_rate": 0.08184143222506395
+    },
+    {
+      "label": 5,
+      "class": "WebAttack-BruteForce",
+      "support": 1829,
+      "anomaly_detected": 0,
+      "rule_detected": 749,
+      "hybrid_detected": 749,
+      "anomaly_rate": 0.0,
+      "rule_rate": 0.40951339529797703,
+      "hybrid_rate": 0.40951339529797703
+    },
+    {
+      "label": 6,
+      "class": "WebAttack-SQLInjection",
+      "support": 4,
+      "anomaly_detected": 0,
+      "rule_detected": 0,
+      "hybrid_detected": 0,
+      "anomaly_rate": 0.0,
+      "rule_rate": 0.0,
+      "hybrid_rate": 0.0
+    },
+    {
+      "label": 7,
+      "class": "WebAttack-XSS",
+      "support": 130,
+      "anomaly_detected": 3,
+      "rule_detected": 0,
+      "hybrid_detected": 3,
+      "anomaly_rate": 0.023076923076923078,
+      "rule_rate": 0.0,
+      "hybrid_rate": 0.023076923076923078
+    },
+    {
+      "label": 8,
+      "class": "Infiltration",
+      "support": 7,
+      "anomaly_detected": 4,
+      "rule_detected": 2,
+      "hybrid_detected": 5,
+      "anomaly_rate": 0.5714285714285714,
+      "rule_rate": 0.2857142857142857,
+      "hybrid_rate": 0.7142857142857143
+    },
+    {
+      "label": 9,
+      "class": "Heartbleed",
+      "support": 1,
+      "anomaly_detected": 1,
+      "rule_detected": 0,
+      "hybrid_detected": 1,
+      "anomaly_rate": 1.0,
+      "rule_rate": 0.0,
+      "hybrid_rate": 1.0
+    }
+  ],
+  "consistency_with_saved_results": {
+    "checked_against": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\merzoug_abdellah_ids_project\\outputs\\results.json",
+    "anomaly_test": {
+      "max_abs_diff": 0.0,
+      "matches": true
+    },
+    "rule_test": {
+      "max_abs_diff": 0.0,
+      "matches": true
+    },
+    "all_match": true
+  },
+  "outputs": {
+    "alerts": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\merzoug_abdellah_ids_project\\outputs\\ids_engine_eval\\ids_alerts_test.csv",
+    "flow_decisions": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\merzoug_abdellah_ids_project\\outputs\\ids_engine_eval\\ids_flow_decisions_test.csv"
+  }
+}

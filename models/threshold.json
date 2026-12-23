@@ -1,0 +1,5 @@
+{
+  "threshold": 0.504172533624849,
+  "selection": "validation F1 maximized subject to validation FPR <= 0.10",
+  "score_definition": "anomaly_score = -IsolationForest.score_samples(scaled_features); higher is more anomalous"
+}

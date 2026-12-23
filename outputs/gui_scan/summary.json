@@ -1,0 +1,111 @@
+{
+  "mode": "hybrid",
+  "input_rows": 79982,
+  "anomaly_threshold": 0.504172533624849,
+  "anomaly_flagged": 35211,
+  "rule_flagged": 32930,
+  "flagged": 44972,
+  "flagged_rate": 0.5622765122152484,
+  "anomaly_only": 12042,
+  "rule_only": 9761,
+  "both_layers": 23169,
+  "alerts": 85643,
+  "alerts_by_trigger": {
+    "ANOMALY_ISOLATION_FOREST": 35211,
+    "R2_LOW_PAYLOAD_HIGH_HEADER": 32921,
+    "R3_MANY_FLAGS_HIGH_IAT": 4077,
+    "R7_HIGH_IAT_GAP": 13434
+  },
+  "severity_counts": {
+    "high": 23169,
+    "medium": 21803,
+    "none": 35010
+  },
+  "top_suspicious_flows": [
+    {
+      "flow_id": "row:14863",
+      "source": "row:14863",
+      "anomaly_score": 0.6726457123187948,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "row:56600",
+      "source": "row:56600",
+      "anomaly_score": 0.6723423788118065,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "row:62709",
+      "source": "row:62709",
+      "anomaly_score": 0.6715479915541945,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "row:47208",
+      "source": "row:47208",
+      "anomaly_score": 0.6713023522674075,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "row:37606",
+      "source": "row:37606",
+      "anomaly_score": 0.6710807297514348,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "row:63991",
+      "source": "row:63991",
+      "anomaly_score": 0.6707597772461437,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "row:52453",
+      "source": "row:52453",
+      "anomaly_score": 0.6705457889398722,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "row:49390",
+      "source": "row:49390",
+      "anomaly_score": 0.6703061038520697,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "row:73627",
+      "source": "row:73627",
+      "anomaly_score": 0.6702747523956414,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    },
+    {
+      "flow_id": "row:19200",
+      "source": "row:19200",
+      "anomaly_score": 0.6702434024055788,
+      "triggered_rules": "R7_HIGH_IAT_GAP;R2_LOW_PAYLOAD_HIGH_HEADER;R3_MANY_FLAGS_HIGH_IAT",
+      "detected_by": "anomaly+rule",
+      "severity": "high"
+    }
+  ],
+  "input": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\cleaned_datasets\\DDoS.csv",
+  "outputs": {
+    "alerts": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\merzoug_abdellah_ids_project\\outputs\\gui_scan\\alerts.csv",
+    "flow_decisions": "C:\\Users\\MERZOUG ABDELLAH\\Desktop\\abdellah_merzoug\\merzoug_abdellah_ids_project\\outputs\\gui_scan\\flow_decisions.csv"
+  }
+}
